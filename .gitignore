@@ -1,0 +1,30 @@
+# Godot 4 specific
+.godot/
+*.translation
+
+# Mono (if ever created)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Temporary files and logs
+*.log
+*.tmp
+crash_*.txt
+
+# OS generated
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Builds and exports
+build/
+bin/
+export/
+*.apk
+*.aab
+*.exe
+*.pck
+
+# Antigravity / Agent scratch
+.gemini/
