@@ -1,12 +1,22 @@
-# Injector — Retro Memory-Hacking Sandbox (Godot 4)
+# Injector (Work in Progress)
 
-A systems-driven sandbox game built with **Godot 4 (GDScript)** where you explore how game memory works under the hood: scan virtual RAM for live values, write automation/cheat scripts in a custom **mini-Python VM** with tick budgets, and test your stealth against a heuristic **anti-cheat engine**.
+A planned retro memory-hacking sandbox game in **Godot 4 (GDScript)** where the player would scan virtual memory for live game values, write scripts in a custom mini-Python language, and face a heuristic anti-cheat engine.
 
-## Highlights
+> [!NOTE]
+> Early design stage. Gameplay systems (memory scanner, scripting VM, anti-cheat) are not implemented yet; development is paused for now.
 
-- **Decoupled Simulation Core (`game/core/`):** Pure `RefCounted` GDScript modules (virtual memory, scanner, lexer/parser/interpreter, anti-cheat, centralized `balance.gd`) completely decoupled from Godot scene nodes for deterministic headless execution.
-- **Custom Mini-Python VM:** Built-in scripting pipeline with instruction/tick budget constraints so scripts run safely inside the game loop.
-- **TDD with GUT (Godot Unit Test):** Automated headless unit tests in `tests/` run via `addons/gut/gut_cmdln.gd`.
+## What's in the Repo Now
+
+- **Godot 4 project skeleton:** `project.godot` and directory layout (`game/actors/`, `game/core/`, `game/maps/`, `game/ui/`).
+- **Centralized balance constants:** `game/core/balance.gd` containing initial tuning numbers and thresholds.
+- **GUT test framework setup:** `addons/gut/`, `.gutconfig.json`, `run_tests.ps1`, and a placeholder test (`tests/test_dummy.gd`) wired for headless execution.
+- **Design documentation:** [`DESIGN.md`](DESIGN.md) (detailed architecture spec in Russian), [`DEVLOG.md`](DEVLOG.md), and [`IDEAS.md`](IDEAS.md).
+
+## Planned Architecture
+
+- Pure `RefCounted` simulation core in `game/core/` decoupled from Godot scene nodes.
+- TDD workflow for core modules using headless GUT tests.
+- All tuning numbers, memory limits, and tick budgets centralized in `game/core/balance.gd`.
 
 ## Running Tests (Headless)
 
@@ -20,17 +30,6 @@ Or on Windows PowerShell:
 
 ```powershell
 .\run_tests.ps1
-```
-
-## Project Structure
-
-```text
-├── game/          # Core simulation (memory, scanner, VM, anti-cheat) & Godot scenes
-├── tests/         # GUT headless unit test suite
-├── addons/gut/    # Godot Unit Test framework
-├── DESIGN.md      # Detailed game design & architecture specification (RU)
-├── DEVLOG.md      # Development log
-└── project.godot  # Godot 4 project configuration
 ```
 
 ## License
